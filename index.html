@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无限画布 · Infinite Canvas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="grid"></div>
+    <div id="world">
+      <div id="links"></div>
+      <div id="items"></div>
+    </div>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <button class="tool active" data-tool="select" title="选择 (V)"><span class="ico">↖</span></button>
+    <button class="tool" data-tool="hand" title="抓手 (H)"><span class="ico">✋</span></button>
+    <div class="sep"></div>
+    <button class="tool" data-tool="note" title="便签 (N)"><span class="ico">▤</span></button>
+    <button class="tool" data-tool="rect" title="矩形 (R)"><span class="ico">▭</span></button>
+    <button class="tool" data-tool="ellipse" title="椭圆 (O)"><span class="ico">◯</span></button>
+    <button class="tool" data-tool="text" title="文字 (T)"><span class="ico">T</span></button>
+    <button class="tool" data-tool="link" title="连线 (L)"><span class="ico">↗</span></button>
+    <div class="sep"></div>
+    <button class="tool" id="undoBtn" title="撤销 (Ctrl+Z)"><span class="ico">↶</span></button>
+    <button class="tool" id="redoBtn" title="重做 (Ctrl+Y)"><span class="ico">↷</span></button>
+    <button class="tool danger" id="deleteBtn" title="删除选中 (Delete)"><span class="ico">✕</span></button>
+  </div>
+
+  <div class="zoombar">
+    <button id="zoomOut" title="缩小">−</button>
+    <button id="zoomReset" title="重置视图">100%</button>
+    <button id="zoomIn" title="放大">+</button>
+    <div class="sep"></div>
+    <button id="exportBtn" title="导出 JSON">导出</button>
+    <button id="importBtn" title="导入 JSON">导入</button>
+  </div>
+
+  <div class="hint" id="hint">
+    滚轮缩放 · 空白处拖动平移 · 双击编辑文字 · 按 <b>V/H/N/R/O/T/L</b> 切换工具
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
